@@ -2,6 +2,7 @@ const hamburger = document.getElementById("hamburger");
 const navlist = document.getElementById("navlist");
 const navLinks = document.querySelectorAll(".navlinks");
 const sections = document.querySelectorAll("main section[id]");
+document.getElementById("current-year").textContent = new Date().getFullYear();
 
 function setMenuOpen(isOpen) {
   hamburger.setAttribute("aria-expanded", String(isOpen));
@@ -60,27 +61,4 @@ if ("IntersectionObserver" in window) {
   );
 
   sections.forEach((section) => sectionObserver.observe(section));
-}
-
-if (typeof Swiper !== "undefined" && document.querySelector(".mySwiper")) {
-  new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    autoplay: {
-      delay: 4000,
-      disableOnInteraction: true,
-    },
-    breakpoints: {
-      700: {
-        slidesPerView: 2,
-      },
-      1000: {
-        slidesPerView: 3,
-      },
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-  });
 }

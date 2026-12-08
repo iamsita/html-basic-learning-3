@@ -362,43 +362,26 @@ textarea:focus-visible {
   max-width: 42rem;
 }
 
-.skill-container {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 3rem;
-  text-align: left;
-}
-
-.info {
+.skill-list {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #f0c4ce;
+  border-radius: 0.85rem;
   color: var(--ink);
-  font-size: var(--text-sm);
-  font-weight: 600;
-}
-
-.skill-level {
-  height: 0.55rem;
-  margin-top: 0.55rem;
-  overflow: hidden;
-  border-radius: 999px;
   background: var(--white);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
 }
-
-.skill-bar {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--pink);
-}
-
-.html { width: 80%; }
-.bootstrap { width: 78%; }
-.css { width: 78%; }
-.react { width: 71%; }
-.javascript { width: 66%; }
-.Wordpress { width: 95%; }
 
 /* About */
 .information {
@@ -471,13 +454,12 @@ textarea:focus-visible {
   box-shadow: var(--shadow);
 }
 
-[data-type="card-icons"] {
-  display: inline-flex;
+.card .fa-solid[data-type="card-icons"] {
+  display: grid;
   width: 2.8rem;
   height: 2.8rem;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.1rem;
+  place-items: center;
+  margin: 0 auto 1.1rem 0;
   border-radius: 0.85rem;
   color: var(--pink-dark);
   background: var(--surface-pink);
@@ -490,24 +472,67 @@ textarea:focus-visible {
 }
 
 /* Portfolio */
-.portfolio-card {
-  position: relative;
-  aspect-ratio: 1.25;
-  margin: 0;
-  overflow: hidden;
+.project-showcase {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.project-card {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.project-preview {
+  display: block;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.85rem;
   background: var(--surface);
 }
 
-.portfolio-card img {
+.project-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 300ms ease;
+  object-position: top;
+  transition: transform 220ms ease;
 }
 
-.portfolio-card:hover img {
-  transform: scale(1.035);
+.project-preview:hover img {
+  transform: scale(1.025);
+}
+
+.project-card h3 {
+  font-size: 1.35rem;
+}
+
+.project-card > p:not(.eyebrow) {
+  margin-bottom: 1.25rem;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-stack li {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  color: var(--pink-dark);
+  background: var(--surface-pink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
 }
 
 /* Contact banner */
@@ -527,48 +552,6 @@ textarea:focus-visible {
 
 .project-content p {
   margin: 0 auto 1.5rem;
-}
-
-/* Testimonials */
-.swiper {
-  width: 100%;
-  padding: 0.5rem 0 2.75rem;
-}
-
-.swiper-slide {
-  min-height: 17rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
-  text-align: center;
-}
-
-.profile-container {
-  width: 4rem;
-  aspect-ratio: 1;
-  margin-bottom: 0.8rem;
-  border: 3px solid var(--surface-pink);
-  border-radius: 50%;
-  background: url("../images/imag1.jpeg") center 35% / cover;
-}
-
-.swiper-slide img {
-  width: 6rem;
-  height: auto;
-  margin: 0.1rem 0 0.8rem;
-}
-
-.swiper-slide p {
-  margin-bottom: 0;
-  font-size: var(--text-sm);
-}
-
-.swiper-pagination-bullet-active {
-  background: var(--pink) !important;
 }
 
 /* Contact */
@@ -712,6 +695,10 @@ textarea:focus-visible {
     gap: 2rem;
   }
 
+  .project-showcase {
+    grid-template-columns: 1fr;
+  }
+
   .hero-section {
     padding-block: 4rem;
   }
@@ -734,11 +721,6 @@ textarea:focus-visible {
     margin-inline: auto;
     border-radius: 50%;
     background: var(--surface-pink);
-  }
-
-  .skill-container {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
   }
 
   .grid-card-container {
@@ -768,9 +750,6 @@ textarea:focus-visible {
     gap: 0.5rem;
   }
 
-  .swiper-slide {
-    min-height: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

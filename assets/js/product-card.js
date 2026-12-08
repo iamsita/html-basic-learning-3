@@ -1,34 +1,34 @@
-const number = document.querySelector(".number");
-const plus = document.querySelector(".fa-plus");
-const minus = document.querySelector(".fa-minus");
-const button = document.querySelector("#btn");
-const item = document.querySelector(".cart-item");
+const quantityOutput = document.querySelector(".number");
+const cartCount = document.querySelector(".cart-item");
 const message = document.querySelector(".message");
+const addToCartButton = document.querySelector("#btn");
 
-let counter = 1;
+let quantity = 1;
+let totalItems = 0;
+let messageTimeout;
 
-plus.addEventListener("click", () => {
-  counter++;
-  number.innerText = counter;
+document.querySelector('[data-action="increase"]').addEventListener("click", () => {
+  quantity += 1;
+  quantityOutput.value = quantity;
 });
 
-minus.addEventListener("click", () => {
-  if (counter > 1) {
-    counter--;
-    number.innerText = counter;
-  } else {
-    counter = 1;
-  }
+document.querySelector('[data-action="decrease"]').addEventListener("click", () => {
+  quantity = Math.max(1, quantity - 1);
+  quantityOutput.value = quantity;
 });
 
-button.addEventListener("click", () => {
-  if (item.textcontent === "") {
-    item.classList.add("card-item-active");
-    item.textcontent = 1;
-  } else {
-    message.classList.add("message-active");
-    setTimeout(() => {
-      message.classList.remove("message-active");
-    }, 2000);
-  }
+addToCartButton.addEventListener("click", () => {
+  totalItems += quantity;
+  cartCount.textContent = totalItems;
+  cartCount.classList.add("cart-item-active");
+  message.textContent =
+    quantity === 1
+      ? "Added 1 item to your cart."
+      : `Added ${quantity} items to your cart.`;
+  message.classList.add("message-active");
+
+  window.clearTimeout(messageTimeout);
+  messageTimeout = window.setTimeout(() => {
+    message.classList.remove("message-active");
+  }, 2000);
 });

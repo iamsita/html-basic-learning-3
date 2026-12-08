@@ -19,11 +19,11 @@ body {
   display: grid;
   place-items: center;
   min-height: 100vh;
+  padding: 1rem;
 }
 .card-container {
   background: var(--card-color);
-  width: 22rem;
-  min-height: 30rem;
+  width: min(22rem, 100%);
   border-radius: 2rem;
   padding: 1.5rem;
 }
@@ -34,10 +34,12 @@ body {
 }
 .image-container img {
   position: absolute;
+  max-width: 100%;
   height: 100%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  object-fit: contain;
 }
 
 .card-content {
@@ -56,17 +58,32 @@ body {
   align-items: center;
 }
 
-.card-header h2 {
+.card-header h1 {
   color: var(--primary-txt-color);
-  font-size: 1.4rem;
+  font-size: clamp(1.25rem, 5vw, 1.4rem);
+  line-height: 1.25;
 }
 
-.fa-minus,
-.fa-plus {
+.quantity-button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
   background: var(--primary-white);
-  padding: 0.4rem 0.5rem;
   color: var(--primary-txt-color);
   border-radius: 0.5rem;
+}
+
+.quantity-button:hover {
+  background: #e7e8ec;
+}
+
+.quantity-button:focus-visible,
+.card-des button:focus-visible {
+  outline: 3px solid rgb(233 79 112 / 45%);
+  outline-offset: 3px;
 }
 
 .number {
@@ -74,9 +91,12 @@ body {
   text-align: center;
 }
 
-.card-des h3 {
+.eyebrow {
   color: var(--secondary-txt-color);
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .card-des p {
@@ -99,6 +119,10 @@ body {
   background: var(--primary-txt-color);
 }
 
+.card-des button {
+  cursor: pointer;
+}
+
 .cart {
   position: absolute;
   right: 0;
@@ -111,7 +135,7 @@ body {
 }
 
 .cart-item {
-  background: red;
+  background: #c93658;
   color: var(--primary-white);
   border-radius: 3rem;
   text-align: center;
@@ -122,7 +146,7 @@ body {
   left: 15px;
   border: 0.1rem solid var(--card-color);
   visibility: hidden;
-  transition: 0.3s ease in-out;
+  transition: 0.3s ease-in-out;
 }
 
 .cart-item-active {

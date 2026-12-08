@@ -2,7 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Product Card</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A product card practice project by Sita Kumari Barahee."
+    />
+    <title>Product Card UI | Sita Kumari Barahee</title>
     <link rel="stylesheet" href="assets/css/product-card.css" />
     <link
       rel="stylesheet"
@@ -10,37 +15,42 @@
     />
   </head>
   <body>
-    <div class="card-container">
+    <main class="card-container">
       <div class="image-container">
         <div class="cart">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <div class="cart-item">1</div>
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <div class="cart-item" aria-live="polite">0</div>
         </div>
-        <img src="assets/images/image chair.jpg" />
+        <img
+          src="assets/images/image chair.jpg"
+          alt="Chair shown in the product card interface"
+        />
       </div>
       <div class="card-content">
         <div class="card-header">
-          <h2>Nordic Chair</h2>
+          <h1>Product Card UI</h1>
           <div class="quantity">
-            <i class="fa-solid fa-minus"></i>
-            <div class="number"></div>
-            <i class="fa-solid fa-plus"></i>
+            <button type="button" class="quantity-button" data-action="decrease" aria-label="Decrease quantity">
+              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+            </button>
+            <output class="number" aria-live="polite">1</output>
+            <button type="button" class="quantity-button" data-action="increase" aria-label="Increase quantity">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
         <div class="card-des">
-          <h3>$150.00</h3>
+          <p class="eyebrow">Practice project</p>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Reprehenderit impedit, consequuntur similique dolor nobis magnam,
-            placeat sint expedita molestiae deleniti dicta laborum adipisci cum
-            error. Reprehenderit magnam quia maiores voluptatibus.
+            A front-end interface built with HTML, CSS, and JavaScript. Adjust
+            the quantity and add items to see the cart feedback.
           </p>
-          <button id="btn">Add to Card</button>
+          <button id="btn" type="button">Add to Cart</button>
         </div>
       </div>
-    </div>
+    </main>
 
-    <div class="message">Item Already Added</div>
+    <div class="message" role="status" aria-live="polite"></div>
     <script src="assets/js/product-card.js"></script>
   </body>
 </html>
