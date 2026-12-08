@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio 2</title>
+    <meta
+      name="description"
+      content="Portfolio of Sita Kumari Barahee, web designer and developer."
+    />
+    <meta name="theme-color" content="#f6f7f9" />
+    <title>Sita Kumari Barahee | Web Designer &amp; Developer</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
@@ -17,12 +22,12 @@
   </head>
 
   <body>
-    <header class="bg-grey">
-      <nav class="navbar">
-        <div class="logo">SB.</div>
+    <header class="site-header bg-grey">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a class="logo" href="#hero" aria-label="Sita Barahee, home">SB.</a>
         <ul class="navlist" id="navlist">
           <li>
-            <a href="#hero" class="active navlinks">Home</a>
+            <a href="#hero" class="active navlinks" aria-current="location">Home</a>
           </li>
           <li>
             <a href="#about-me" class="navlinks">About Me</a>
@@ -45,9 +50,16 @@
             <a href="#hireme" class="primary-btn">Hire Me</a>
           </li>
         </ul>
-        <div class="hamburger" id="hamburger">
-          <i class="fa-solid fa-bars"></i>
-        </div>
+        <button
+          class="hamburger"
+          id="hamburger"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="navlist"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </nav>
     </header>
 
@@ -57,7 +69,7 @@
         <div class="container">
           <div class="row-container">
             <div class="content">
-              <h3>Hello</h3>
+              <p class="eyebrow">Hello, I'm</p>
               <h1>I'm SITA KUMARI BARAHEE</h1>
               <h2>Web Designer & Developer</h2>
               <p>
@@ -67,16 +79,18 @@
                 Minus alias dignissimos ratione nesciunt eum cum.
               </p>
               <div class="actions">
-                <a href="assets/Resume.pdf" class="primary-btn" download
-                  >Download CV</a
-                >
-                <a href="#" class="primary-btn" data-type="inverted-btn"
+                <a href="#portfolio" class="primary-btn">View My Work</a>
+                <a href="#hireme" class="primary-btn" data-type="inverted-btn"
                   >Contact Me</a
                 >
               </div>
             </div>
             <div class="image-container">
-              <img src="assets/images/girl-img.png" alt="imag3.png" />
+              <img
+                src="assets/images/girl-img.png"
+                alt="Portrait illustration"
+                fetchpriority="high"
+              />
             </div>
           </div>
         </div>
@@ -87,8 +101,8 @@
         <div class="container">
           <div class="column-container">
             <div class="content">
-              <h3>Wht choose Me</h3>
-              <h1>My Skills</h1>
+              <p class="eyebrow">What I bring</p>
+              <h2>My Skills</h2>
             </div>
             <div class="skill-container">
               <div class="skill-bar-container">
@@ -155,11 +169,11 @@
         <div class="container">
           <div class="row-container">
             <div class="image-container" data-type="inverted-img">
-              <img src="assets/images/girl-img.png" alt="imag3.png" />
+              <img src="assets/images/girl-img.png" alt="Portrait illustration" loading="lazy" />
             </div>
             <div class="content">
               <h3>My Intro</h3>
-              <h1>About Me</h1>
+              <h2>About Me</h2>
               <p>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae
                 laboriosam architecto quidem debitis cupiditate tempora, eveniet
@@ -200,7 +214,7 @@
           <div class="column-container">
             <div class="content">
               <h3>Services</h3>
-              <h1>What I Offer</h1>
+              <h2>What I Offer</h2>
             </div>
             <div class="grid-card-container">
               <div class="card">
@@ -292,44 +306,32 @@
           <div class="column-container">
             <div class="content">
               <h3>My Portfolio</h3>
-              <h1>Recent Work</h1>
+              <h2>Recent Work</h2>
             </div>
             <div class="grid-card-container">
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project</a>
-              </div>
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project</a>
-              </div>
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project></a>
-              </div>
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project</a>
-              </div>
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project</a>
-              </div>
-              <div class="portfolio-card">
-                <a href="#" class="primary-btn demo">view project</a>
-              </div>
+              <figure class="portfolio-card"><img src="assets/images/imag1.jpeg" alt="Portfolio work sample" loading="lazy" /></figure>
+              <figure class="portfolio-card"><img src="assets/images/img-png.png" alt="Portfolio work sample" loading="lazy" /></figure>
+              <figure class="portfolio-card"><img src="assets/images/imag3.png" alt="Portfolio work sample" loading="lazy" /></figure>
+              <figure class="portfolio-card"><img src="assets/images/imag4.png" alt="Portfolio work sample" loading="lazy" /></figure>
+              <figure class="portfolio-card"><img src="assets/images/imag5.png" alt="Portfolio work sample" loading="lazy" /></figure>
+              <figure class="portfolio-card"><img src="assets/images/imag6.png" alt="Portfolio work sample" loading="lazy" /></figure>
             </div>
           </div>
         </div>
       </section>
 
       <!---work together section--->
-      <section class="project-section bg-pink">
+      <section class="project-section bg-pink" aria-labelledby="project-heading">
         <div class="container">
           <div class="project-content">
-            <h2 class="fill-white">Let's work together on your next project</h2>
+            <h2 class="fill-white" id="project-heading">Let's work together on your next project</h2>
             <p class="fill-light-pink para">
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima
               voluptate rerum architecto iure dolor et, neque quibusdam quidem
               similique nisi repellendus laboriosam aliquid, pariatur corporis
               quos eum ab. Molestiae, neque.
             </p>
-            <a href="#" class="primary-btn" data-type="white-btn">Contact</a>
+            <a href="#hireme" class="primary-btn" data-type="white-btn">Contact</a>
           </div>
         </div>
       </section>
@@ -340,12 +342,12 @@
           <div class="column-container">
             <div class="content">
               <h3>Testimonial</h3>
-              <h1>My client saying</h1>
+              <h2>My client saying</h2>
             </div>
             <div class="swiper mySwiper">
               <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -356,7 +358,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -367,7 +369,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -378,7 +380,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -389,7 +391,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -401,7 +403,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -412,7 +414,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -423,7 +425,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -434,7 +436,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -446,7 +448,7 @@
                   </p>
                 </div>
                 <div class="swiper-slide">
-                  <div class="profile-container"></div>
+                  <div class="profile-container" aria-hidden="true"></div>
                   <h4>sita</h4>
                   <img src="assets/images/rating star.png" alt="rating" />
                   <p class="para">
@@ -470,17 +472,35 @@
           <div class="column-container">
             <div class="content">
               <h3>contact us</h3>
-              <h1>Get In Touch</h1>
+              <h2>Get In Touch</h2>
             </div>
-            <form action="#" class="form">
-              <input type="text" placeholder="Username" required />
-              <input type="text" placeholder="Phone Number" required />
-              <input type="email" placeholder="Email Address" required />
+            <form
+              action="mailto:sitakumaribarahee@gmail.com"
+              method="post"
+              enctype="text/plain"
+              class="form"
+            >
+              <label>
+                <span>Your name</span>
+                <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Phone number</span>
+                <input type="tel" name="phone" autocomplete="tel" placeholder="Phone number" />
+              </label>
+              <label>
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="email" placeholder="Email address" required />
+              </label>
+              <label>
+                <span>Message</span>
               <textarea
+                name="message"
                 placeholder="Type your message here"
                 rows="5"
                 required
               ></textarea>
+              </label>
               <input type="submit" value="send message" class="primary-btn" />
             </form>
           </div>
